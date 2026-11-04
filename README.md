@@ -58,3 +58,28 @@ Pada pertemuan pertama, konfigurasi lingkungan pengembangan Flutter serta pemaha
 
 **Kesimpulan Praktikum:**  
 Pada pertemuan kedua, praktikum membahas pembuatan project Flutter serta penyusunan antarmuka dasar menggunakan berbagai widget Material Design (`Scaffold`, `AppBar`, `Column`, `Row`, `TextField`, `ElevatedButton`, `ListView`, `Card`, dan `ListTile`), serta perpindahan halaman sederhana dengan `Navigator.push`.
+
+---
+
+## 📝 Tugas Pertemuan 3
+**Hari, Tanggal**: Rabu, 4 November 2026  
+**Materi**: Routes, Side Menu, Login & Local Storage (`shared_preferences`) ([lib/](lib/))
+
+| Login Page | Home Page | Sidemenu |
+| :---: | :---: | :---: |
+| ![Login Page](docs/tugas-3a.png) | ![Home Page](docs/tugas-3b.png) | ![Sidemenu](docs/tugas-3c.png) |
+
+### Penjelasan Teknis
+1. **Integrasi Local Storage (`shared_preferences`):**
+   - Menambahkan dependensi `shared_preferences` pada `pubspec.yaml` untuk menyimpan dan mengambil data sesi pengguna secara lokal pada perangkat.
+2. **Halaman Login & Validasi:**
+   - Membangun `LoginPage` (`lib/login_page.dart`) dengan `TextEditingController` untuk username dan password, menyimpan username ke `SharedPreferences` melalui `_saveUsername()`, serta menampilkan dialog konfirmasi (`AlertDialog`) menggunakan `showDialog`.
+3. **Routes & Side Menu (`Drawer`):**
+   - Membangun `HomePage` (`lib/home_page.dart`) yang membaca username tersimpan lewat `_loadUsername()`, `AboutPage` (`lib/about_page.dart`), serta komponen `Sidemenu` (`lib/sidemenu.dart`) berbasis `Drawer` dan `ListTile` untuk navigasi antara halaman **Home** dan **About**.
+
+### Penjelasan Non Teknis
+1. **Persistensi Data Lokal:** Memahami cara menyimpan data ringan seperti status login atau identitas pengguna di penyimpanan lokal perangkat agar tetap tersedia saat berpindah halaman.
+2. **Navigasi Terstruktur:** Menyediakan menu samping (*Side Menu*) yang konsisten untuk mempermudah pengguna berpindah antar halaman utama aplikasi.
+
+**Kesimpulan Praktikum:**  
+Pada pertemuan ketiga, praktikum membahas implementasi alur autentikasi sederhana, penyimpanan data lokal menggunakan `shared_preferences` secara asinkronus (`async`/`await`), dialog umpan balik (`AlertDialog`), serta navigasi antar halaman menggunakan `Drawer` dan `Navigator`.
