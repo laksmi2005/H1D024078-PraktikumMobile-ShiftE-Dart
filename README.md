@@ -83,3 +83,33 @@ Pada pertemuan kedua, praktikum membahas pembuatan project Flutter serta penyusu
 
 **Kesimpulan Praktikum:**  
 Pada pertemuan ketiga, praktikum membahas implementasi alur autentikasi sederhana, penyimpanan data lokal menggunakan `shared_preferences` secara asinkronus (`async`/`await`), dialog umpan balik (`AlertDialog`), serta navigasi antar halaman menggunakan `Drawer` dan `Navigator`.
+
+---
+
+## 📝 Tugas Pertemuan 4
+**Hari, Tanggal**: Rabu, 11 November 2026  
+**Materi**: Operasi CRUD dengan API CodeIgniter 4 — Bagian 1 (Model & UI `tokokita`) ([lib/](lib/))
+
+| Login | Registrasi | List Produk |
+| :---: | :---: | :---: |
+| ![Login](docs/tugas-4a.png) | ![Registrasi](docs/tugas-4b.png) | ![List Produk](docs/tugas-4c.png) |
+
+| Tambah Produk | Detail Produk | Ubah Produk |
+| :---: | :---: | :---: |
+| ![Tambah Produk](docs/tugas-4d.png) | ![Detail Produk](docs/tugas-4e.png) | ![Ubah Produk](docs/tugas-4f.png) |
+
+### Penjelasan Teknis
+1. **Perancangan Model Data (`lib/model/`):**
+   - Membuat kelas model `Login` (`login.dart`), `Registrasi` (`registrasi.dart`), dan `Produk` (`produk.dart`) lengkap dengan *factory constructor* `fromJson` untuk pemetaan data JSON dari REST API CodeIgniter 4 (`toko-api`).
+2. **Antarmuka Autentikasi (`lib/ui/`):**
+   - Membangun `RegistrasiPage` (`registrasi_page.dart`) dan `LoginPage` (`login_page.dart`) menggunakan `Form`, `GlobalKey<FormState>`, serta `TextFormField` dengan validasi panjang karakter, format email (*RegExp*), dan konfirmasi password.
+3. **Antarmuka CRUD Produk (`lib/ui/`):**
+   - Membangun `ProdukPage` (`produk_page.dart`) dengan `ListView`, `Card`, `Drawer` menu logout, dan `ItemProduk` yang menampilkan data dummy.
+   - Membangun `ProdukDetail` (`produk_detail.dart`) dengan tombol **EDIT** dan **DELETE** (disertai dialog konfirmasi `AlertDialog`), serta `ProdukForm` (`produk_form.dart`) yang mendukung dua mode: **Tambah Produk** dan **Ubah Produk**.
+
+### Penjelasan Non Teknis
+1. **Pemisahan Layer Model dan UI:** Mengelompokkan model data ke dalam `lib/model/` dan tampilan ke dalam `lib/ui/` untuk menjaga keteraturan arsitektur aplikasi.
+2. **Alur CRUD Terintegrasi:** Memberikan pengalaman manajemen data produk yang utuh dari daftar, tambah, detail, ubah, hingga konfirmasi hapus sebelum dihubungkan ke backend API.
+
+**Kesimpulan Praktikum:**  
+Pada pertemuan keempat, praktikum membahas pembuatan spesifikasi REST API CodeIgniter 4 (`toko-api`) serta implementasi model data dan antarmuka lengkap aplikasi `tokokita` untuk fitur registrasi, login, daftar produk, detail produk, serta form tambah dan ubah produk.
