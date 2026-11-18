@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:tokokita/bloc/produk_bloc.dart';
 import 'package:tokokita/model/produk.dart';
+import 'package:tokokita/ui/produk_page.dart';
+import 'package:tokokita/widget/warning_dialog.dart';
 
 class ProdukForm extends StatefulWidget {
   final Produk? produk;
@@ -12,6 +15,7 @@ class ProdukForm extends StatefulWidget {
 
 class _ProdukFormState extends State<ProdukForm> {
   final _formKey = GlobalKey<FormState>();
+  bool _isLoading = false;
   String judul = 'TAMBAH PRODUK';
   String tombolSubmit = 'SIMPAN';
 
@@ -116,9 +120,81 @@ class _ProdukFormState extends State<ProdukForm> {
   Widget _buttonSubmit() {
     return OutlinedButton(
       onPressed: () {
-        _formKey.currentState!.validate();
+        final validate = _formKey.currentState!.validate();
+        if (validate && !_isLoading) {
+          if (widget.produk != null) {
+            _ubah();
+          } else {
+            _simpan();
+          }
+        }
       },
       child: Text(tombolSubmit),
     );
+  }
+
+  Future<void> _simpan() async {
+    setState(() {
+      _isLoading = true;
+    });
+    final createProduk = Produk(
+      kodeProduk: _kodeProdukTextboxController.text,
+      namaProduk: _namaProdukTextboxController.text,
+      hargaProduk: int.parse(_hargaProdukTextboxController.text),
+    );
+    try {
+      await ProdukBloc.addProduk(produk: createProduk);
+      if (!mounted) return;
+      await Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (context) => const ProdukPage()),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      await showDialog(
+        context: context,
+        builder: (context) => const WarningDialog(
+          description: 'Simpan gagal, silahkan coba lagi',
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _ubah() async {
+    setState(() {
+      _isLoading = true;
+    });
+    final updateProduk = Produk(
+      id: widget.produk!.id,
+      kodeProduk: _kodeProdukTextboxController.text,
+      namaProduk: _namaProdukTextboxController.text,
+      hargaProduk: int.parse(_hargaProdukTextboxController.text),
+    );
+    try {
+      await ProdukBloc.updateProduk(produk: updateProduk);
+      if (!mounted) return;
+      await Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (context) => const ProdukPage()),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      await showDialog(
+        context: context,
+        builder: (context) => const WarningDialog(
+          description: 'Permintaan ubah data gagal, silahkan coba lagi',
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
   }
 }

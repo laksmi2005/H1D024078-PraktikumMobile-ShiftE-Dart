@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:tokokita/bloc/registrasi_bloc.dart';
+import 'package:tokokita/widget/success_dialog.dart';
+import 'package:tokokita/widget/warning_dialog.dart';
 
 class RegistrasiPage extends StatefulWidget {
   const RegistrasiPage({super.key});
@@ -9,6 +12,8 @@ class RegistrasiPage extends StatefulWidget {
 
 class _RegistrasiPageState extends State<RegistrasiPage> {
   final _formKey = GlobalKey<FormState>();
+  bool _isLoading = false;
+
   final _namaTextboxController = TextEditingController();
   final _emailTextboxController = TextEditingController();
   final _passwordTextboxController = TextEditingController();
@@ -115,9 +120,52 @@ class _RegistrasiPageState extends State<RegistrasiPage> {
   Widget _buttonRegistrasi() {
     return ElevatedButton(
       onPressed: () {
-        _formKey.currentState!.validate();
+        final validate = _formKey.currentState!.validate();
+        if (validate && !_isLoading) {
+          _submit();
+        }
       },
       child: const Text('Registrasi'),
     );
+  }
+
+  Future<void> _submit() async {
+    _formKey.currentState!.save();
+    setState(() {
+      _isLoading = true;
+    });
+    try {
+      await RegistrasiBloc.registrasi(
+        nama: _namaTextboxController.text,
+        email: _emailTextboxController.text,
+        password: _passwordTextboxController.text,
+      );
+      if (!mounted) return;
+      await showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (BuildContext context) => SuccessDialog(
+          description: 'Registrasi berhasil, silahkan login',
+          okClick: () {
+            Navigator.pop(context);
+          },
+        ),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      await showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (BuildContext context) => const WarningDialog(
+          description: 'Registrasi gagal, silahkan coba lagi',
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
   }
 }

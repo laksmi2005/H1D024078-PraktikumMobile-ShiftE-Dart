@@ -113,3 +113,32 @@ Pada pertemuan ketiga, praktikum membahas implementasi alur autentikasi sederhan
 
 **Kesimpulan Praktikum:**  
 Pada pertemuan keempat, praktikum membahas pembuatan spesifikasi REST API CodeIgniter 4 (`toko-api`) serta implementasi model data dan antarmuka lengkap aplikasi `tokokita` untuk fitur registrasi, login, daftar produk, detail produk, serta form tambah dan ubah produk.
+
+---
+
+## 📝 Tugas Pertemuan 5
+**Hari, Tanggal**: Rabu, 18 November 2026  
+**Materi**: Operasi CRUD & Autentikasi Berbasis REST API — Bagian 2 ([lib/](lib/))
+
+| Dialog Sukses | Dialog Gagal | List Produk (API) | Menu Logout |
+| :---: | :---: | :---: | :---: |
+| ![Dialog Sukses](docs/tugas-5a.png) | ![Dialog Gagal](docs/tugas-5b.png) | ![List Produk API](docs/tugas-5c.png) | ![Menu Logout](docs/tugas-5d.png) |
+
+### Penjelasan Teknis
+1. **Modul Helper & Error Handling (`lib/helpers/`):**
+   - Menambahkan dependensi `http` pada `pubspec.yaml` serta izin `INTERNET` pada `AndroidManifest.xml`.
+   - Membuat `UserInfo` (`user_info.dart`) untuk menyimpan dan menghapus token serta `userID` di `SharedPreferences`.
+   - Membuat `AppException` (`app_exception.dart`), `Api` (`api.dart`) untuk request HTTP `GET`, `POST`, dan `DELETE` dengan *Bearer token*, serta `ApiUrl` (`api_url.dart`) sebagai daftar endpoint REST API.
+2. **Layer BLoC & Common Dialog Widget (`lib/bloc/`, `lib/widget/`):**
+   - Mengimplementasikan `RegistrasiBloc`, `LoginBloc`, `LogoutBloc`, dan `ProdukBloc` sebagai penghubung antara UI dan REST API.
+   - Membuat `SuccessDialog` (`success_dialog.dart`) dan `WarningDialog` (`warning_dialog.dart`) untuk umpan balik status operasi.
+3. **Integrasi Penuh UI dengan API (`lib/ui/`, `lib/main.dart`):**
+   - Memperbarui `main.dart` untuk memeriksa status login (`UserInfo().getToken()`) saat aplikasi dibuka.
+   - Menghubungkan `RegistrasiPage`, `LoginPage`, `ProdukPage` (`FutureBuilder<List<Produk>>` dan tombol `Logout`), `ProdukForm` (`simpan` & `ubah`), serta `ProdukDetail` (`deleteProduk`) secara dinamis ke REST API.
+
+### Penjelasan Non Teknis
+1. **Arsitektur Terstruktur:** Memisahkan logika bisnis/jaringan (`bloc/` dan `helpers/`) dari antarmuka (`ui/` dan `widget/`) sehingga kode lebih mudah diuji dan dirawat.
+2. **Keamanan & Pengalaman Pengguna:** Mengelola sesi autentikasi menggunakan token serta memberikan umpan balik dialog yang jelas saat operasi berhasil maupun gagal.
+
+**Kesimpulan Praktikum:**  
+Pada pertemuan kelima, seluruh alur autentikasi dan operasi CRUD aplikasi `tokokita` telah terhubung dengan REST API melalui layer `helpers` dan `bloc`, lengkap dengan pengelolaan sesi berbasis `SharedPreferences` serta dialog umpan balik `SuccessDialog` dan `WarningDialog`.

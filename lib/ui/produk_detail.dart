@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:tokokita/bloc/produk_bloc.dart';
 import 'package:tokokita/model/produk.dart';
 import 'package:tokokita/ui/produk_form.dart';
+import 'package:tokokita/ui/produk_page.dart';
+import 'package:tokokita/widget/warning_dialog.dart';
 
 class ProdukDetail extends StatefulWidget {
   final Produk? produk;
@@ -73,7 +76,25 @@ class _ProdukDetailState extends State<ProdukDetail> {
       content: const Text('Yakin ingin menghapus data ini?'),
       actions: [
         OutlinedButton(
-          onPressed: () => Navigator.pop(context),
+          onPressed: () async {
+            Navigator.pop(context);
+            try {
+              await ProdukBloc.deleteProduk(id: widget.produk!.id);
+              if (!mounted) return;
+              await Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => const ProdukPage()),
+              );
+            } catch (_) {
+              if (!mounted) return;
+              await showDialog(
+                context: context,
+                builder: (context) => const WarningDialog(
+                  description: 'Hapus data gagal, silahkan coba lagi',
+                ),
+              );
+            }
+          },
           child: const Text('Ya'),
         ),
         OutlinedButton(

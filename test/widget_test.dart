@@ -1,21 +1,22 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tokokita/main.dart';
 
 void main() {
-  testWidgets('ProdukPage displays dummy products and opens detail',
+  testWidgets('MyApp redirects to LoginPage when not logged in and opens RegistrasiPage',
       (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(const MyApp());
-
-    expect(find.text('List Produk'), findsOneWidget);
-    expect(find.text('Kamera'), findsOneWidget);
-    expect(find.text('Kulkas'), findsOneWidget);
-    expect(find.text('Mesin Cuci'), findsOneWidget);
-
-    await tester.tap(find.text('Kamera'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Detail Produk'), findsOneWidget);
-    expect(find.text('EDIT'), findsOneWidget);
-    expect(find.text('DELETE'), findsOneWidget);
+    expect(find.widgetWithText(AppBar, 'Login'), findsOneWidget);
+    expect(find.text('Registrasi'), findsOneWidget);
+
+    await tester.tap(find.text('Registrasi'));
+    await tester.pumpAndSettle();
+
+    expect(find.widgetWithText(AppBar, 'Registrasi'), findsOneWidget);
+    expect(find.text('Konfirmasi Password'), findsOneWidget);
   });
 }
